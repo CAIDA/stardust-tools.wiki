@@ -4,7 +4,8 @@ Flowtuple data is also tagged with additional properties which have been derived
 
 Flowtuple data is stored in Openstack Swift using the Apache Avro data format. Users can access the Avro files directly, if desired, but the best way to work with the flowtuple data is to use our Pyspark API to run queries against the flowtuple data using the Spark cluster. This is the main benefit of working with flowtuple data rather than the raw packet data.
 
-**Flowtuple definition:** a STARDUST flowtuple has a slightly different definition to what one might commonly think of when they hear the term _flowtuple_ (i.e. the 5-tuple of source IP, dest IP, source port, dest port and transport protocol). Because we are often dealing with unsolicited one-way traffic, it is useful for us to extend the definition of a flowtuple so that we can distinguish between traffic that may have been triggered in a different way (e.g. TCP SYN vs a TCP SYN ACK, a 40 byte packet vs a 64 byte one etc).
+### Flowtuple definition
+A STARDUST flowtuple has a slightly different definition to what one might commonly think of when they hear the term _flowtuple_ (i.e. the 5-tuple of source IP, dest IP, source port, dest port and transport protocol). Because we are often dealing with unsolicited one-way traffic, it is useful for us to extend the definition of a flowtuple so that we can distinguish between traffic that may have been triggered in a different way (e.g. TCP SYN vs a TCP SYN ACK, a 40 byte packet vs a 64 byte one etc).
 
 Therefore, the definition of a flowtuple is a set of one or more packets that share the same values for all of the following properties:
 
@@ -18,12 +19,10 @@ Therefore, the definition of a flowtuple is a set of one or more packets that sh
  * TCP flags (if the protocol is TCP)
  * IP length
 
-**Intervals:**  During the collection process flowtuples are reported on a regular basis. For the UCSD telescope, an interval of 60 seconds is used. When an interval boundary is reached, all known flowtuples are written to disk with their current packet counts and the timestamp at the start of the interval. Between intervals, the packet count for any given flowtuple is reset to zero. Therefore any packet count associated with a given flowtuple record applies to the corresponding interval _only_; the count is not cumulative.
+### Intervals
+During the collection process flowtuples are reported on a regular basis. For the UCSD telescope, an interval of 60 seconds is used. When an interval boundary is reached, all known flowtuples are written to disk with their current packet counts and the timestamp at the start of the interval. Between intervals, the packet count for any given flowtuple is reset to zero. Therefore any packet count associated with a given flowtuple record applies to the corresponding interval _only_; the count is not cumulative.
 
 The Avro file that flowtuple records are being written into is rotated every hour, on the exact hour boundary (i.e. 1:00, 2:00, 3:00...). Each Avro file uploaded to the Swift object store, aside from the very first one and any that are affected by outages, will contain flowtuples for 60 consecutive intervals.  
-
-
-### Collection process
 
 ### Contents of a flowtuple record
 
