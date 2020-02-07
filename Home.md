@@ -2,7 +2,7 @@ Documentation about the data that is available through STARDUST and the methods 
 
 ## STARDUST data
 
- * Historical pcap trace files
+ * [Historical pcap trace files](https://github.com/CAIDA/stardust-tools/wiki/Historical-Pcap-Traces)
  * Live nDAG packet stream
  * [Historical Flowtuple Data](https://github.com/CAIDA/stardust-tools/wiki/Historical-Flowtuple-Data)
 
