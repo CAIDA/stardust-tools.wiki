@@ -59,6 +59,8 @@ Fields are described below in the order that they appear in the Avro schema for 
 
 **TCP Flags:** TCP flags are expressed as an 8 bit bitmask, which shows which TCP flags were set in the TCP header. Note that the "NS" flag is currently not included due to historical reasons. The arrangement of bits in this field matches the order that the bits appear in the TCP header, from most significant bit to least significant bit. Specifically, the TCP flags field can be interpreted according to the following diagram:
 
-| MSB | | | | | | | LSB |
+| MSB |     |     |     |     |     |     | LSB |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CWR | ECE | URG | ACK | PSH | RST | SYN | FIN |
+
+For example, a TCP SYN ACK packet (assuming no other flags are set) would have a TCP flags value of 0b00010010 (18 in decimal). A TCP RST packet would have a TCP flags value of 0b00000100 (4 in decimal).
