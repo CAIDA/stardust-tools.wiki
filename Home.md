@@ -1,6 +1,6 @@
 Documentation about the data that is available through STARDUST and the methods that exist to enable users to explore and investigate that data.
 
-## Raw STARDUST data
+## STARDUST data
 
  * Historical pcap trace files
  * Live nDAG packet stream
